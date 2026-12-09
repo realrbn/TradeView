@@ -31,7 +31,7 @@ public final class TradeViewForgeClient {
             @Override public void send(CustomPacketPayload payload) {
                 TradeViewForge.CHANNEL.send(payload, PacketDistributor.SERVER.noArg());
             }
-        }, false);
+        }, true);
         TradeRerollHotkey.create();
         UpdateChecker.initialize("forge",
             ModList.get().getModContainerById("minecraft").orElseThrow().getModInfo().getVersion().toString(),

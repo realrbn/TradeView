@@ -26,6 +26,7 @@ stonecutter {
         version("26.3-fabric", "26.3").buildscript("build.fabric.gradle.kts")
         version("26.3-neoforge", "26.3").buildscript("build.neoforge.gradle.kts")
         version("26.4-fabric", "26.4").buildscript("build.fabric.gradle.kts")
+        version("26.4-neoforge", "26.4").buildscript("build.neoforge.gradle.kts")
         vcsVersion = "26.3-fabric"
     }
 }

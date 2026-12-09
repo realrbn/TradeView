@@ -15,7 +15,7 @@ and an optional "unlimited trades" mode.
 | 1.21.11 | ✔ (Java 21) | ✔ | – |
 | 26.2 | ✔ (Java 25) | ✔ | ✔ |
 | 26.3 | ✔ (Java 25) | ✔ | ✔ |
-| 26.4 | ✔ (Java 25) | – | – |
+| 26.4 | ✔ (Java 25) | ✔ | – |
 
 All builds share the full 1.2.0 feature set.
 
@@ -34,8 +34,8 @@ into your `mods` folder. Fabric additionally needs Fabric API; NeoForge and Forg
 ### Trade preview
 Opening the trading screen of a villager below Master shows all remaining levels with their concrete
 offers. Scroll with the mouse wheel and hover items for full tooltips (e.g. book enchantments).
-The preview can be shown **beside the trade list** or **inline** as greyed-out rows below the
-regular trades. Prices shown are base prices; reputation, demand and discounts still apply later.
+The preview can be shown **inline** (default) as greyed-out rows below the regular trades or
+**beside the trade list**. Prices shown are base prices; reputation, demand and discounts still apply later.
 Masters and wandering traders have no preview.
 
 ### Auto-trade (Shift + T)

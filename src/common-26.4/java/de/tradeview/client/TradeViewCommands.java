@@ -6,7 +6,6 @@ import com.mojang.brigadier.context.CommandContext;
 import java.util.function.BiConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -30,7 +29,7 @@ public final class TradeViewCommands {
                     return 1;
                 }))
                 .then(TradeViewCommands.<S, Holder.Reference<?>>argument("enchantment",
-                        ResourceArgument.resource(Registries.ENCHANTMENT))
+                        EnchantmentArgument.enchantment())
                     .executes(context -> {
                         // Without a level: level 1, which is also the only level of e.g. Mending.
                         feedback.accept(context.getSource(), TradeFindClient.start(enchantment(context), 1));

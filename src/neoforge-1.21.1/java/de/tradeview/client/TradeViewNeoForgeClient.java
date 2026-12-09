@@ -29,7 +29,7 @@ public final class TradeViewNeoForgeClient {
                 return connection != null && connection.hasChannel(type);
             }
             @Override public void send(CustomPacketPayload payload) { PacketDistributor.sendToServer(payload); }
-        }, false);
+        }, true);
         TradeRerollHotkey.create();
         UpdateChecker.initialize("neoforge",
             ModList.get().getModContainerById("minecraft").orElseThrow().getModInfo().getVersion().toString(),

@@ -6,7 +6,7 @@ version = "${property("mod_version")}-${sc.current.version}-neoforge"
 base.archivesName = "tradeview"
 
 val javaVersion = (findProperty("java_version") ?: "25").toString().toInt()
-// 1.21.1 and 1.21.11 share their loader-independent code with Fabric in src/common-<minecraft>.
+// 1.21.1, 1.21.11 and 26.4 share their loader-independent code with Fabric in src/common-<minecraft>.
 val legacyCommon = rootProject.file("src/common-${sc.current.version}")
 val legacy = legacyCommon.isDirectory
 

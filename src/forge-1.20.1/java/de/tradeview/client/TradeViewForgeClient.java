@@ -30,7 +30,7 @@ public final class TradeViewForgeClient {
                 return connection != null && TradeViewForge.CHANNEL.isRemotePresent(connection.getConnection());
             }
             @Override public void send(TradeViewPacket packet) { TradeViewForge.CHANNEL.sendToServer(packet); }
-        }, false);
+        }, true);
         TradeRerollHotkey.create();
         ModLoadingContext context = ModLoadingContext.get();
         UpdateChecker.initialize("forge",
