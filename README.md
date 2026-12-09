@@ -15,6 +15,7 @@ and an optional "unlimited trades" mode.
 | 1.21.11 | ✔ (Java 21) | ✔ | – |
 | 26.2 | ✔ (Java 25) | ✔ | ✔ |
 | 26.3 | ✔ (Java 25) | ✔ | ✔ |
+| 26.4 | ✔ (Java 25) | – | – |
 
 All builds share the full 1.2.0 feature set.
 
@@ -87,7 +88,7 @@ Requires JDK 25+. From the repository root:
 
 ```sh
 ./gradlew build                      # all Fabric and NeoForge variants (Stonecutter) + GameTests
-./gradlew :26.3-fabric:build         # a single variant
+./gradlew :26.4-fabric:build         # a single variant
 ```
 
 The Forge ports are standalone Gradle projects:
@@ -102,7 +103,7 @@ JARs end up in `versions/<minecraft>-<loader>/build/libs/`.
 
 - `src/common*` – loader-independent code per Minecraft version family
 - `src/fabric*`, `src/neoforge*`, `src/forge*` – loader entrypoints, networking and metadata
-- `src/gametest*`, `src/validation*` – tests and validation fixtures (not shipped)
+- `src/gametest*`, `src/validation*` – tests and validation fixtures (kept locally, ignored by Git)
 - `versions/` – per-version Stonecutter nodes and the standalone Forge projects
 
 ## License

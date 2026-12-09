@@ -5,9 +5,20 @@ plugins {
 version = "${property("mod_version")}-${sc.current.version}-fabric"
 base.archivesName = "tradeview"
 
+// Versions whose APIs differ from the shared 26.2/26.3 sources (26.4) bring their own trees in
+// src/common-<minecraft>, src/fabric-<minecraft> and src/gametest-<minecraft>.
+fun versioned(name: String) = rootProject.file("src/$name-${sc.current.version}").takeIf { it.isDirectory }
+    ?: rootProject.file("src/$name")
+val commonSources = versioned("common")
+val fabricSources = versioned("fabric")
+val gameTestSources = versioned("gametest")
+// Only a versioned common tree has resources of its own (its mixin config).
+val versionedCommonResources = rootProject.file("src/common-${sc.current.version}/resources").takeIf { it.isDirectory }
+
 sourceSets.main {
-    java.srcDirs(rootProject.file("src/common/java"), rootProject.file("src/fabric/java"))
-    resources.srcDirs(rootProject.file("src/common/resources"), rootProject.file("src/fabric/resources"))
+    java.srcDirs(commonSources.resolve("java"), fabricSources.resolve("java"))
+    resources.srcDirs(rootProject.file("src/common/resources"), fabricSources.resolve("resources"))
+    versionedCommonResources?.let { resources.srcDir(it) }
 }
 
 repositories {
@@ -39,6 +50,17 @@ fabricApi {
         eula = true
     }
 }
+// Optional graphics backend for client gametests, e.g. -PgraphicsBackend=opengl where Vulkan is unstable.
+findProperty("graphicsBackend")?.let { backend ->
+    loom.runs.matching { it.name == "clientGameTest" }.configureEach {
+        programArg("--graphicsBackend")
+        programArg(backend.toString())
+    }
+}
+sourceSets.named("gametest") {
+    java.setSrcDirs(listOf(gameTestSources.resolve("java")))
+    resources.setSrcDirs(listOf(gameTestSources.resolve("resources")))
+}
 
 tasks.processResources {
     val props = mapOf(
@@ -48,6 +70,8 @@ tasks.processResources {
     )
     props.forEach { (key, value) -> inputs.property(key, value) }
     filesMatching("fabric.mod.json") { expand(props) }
+    // A versioned common tree brings its own mixin config instead of the shared one.
+    if (versionedCommonResources != null) exclude("tradeview.mixins.json")
 }
 
 tasks.withType<JavaCompile>().configureEach { options.release = 25 }

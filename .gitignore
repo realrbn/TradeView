@@ -18,6 +18,10 @@ versions/*/build/
 versions/*/run/
 versions/*/.gradle/
 
+# --- Tests und Validierungs-Fixtures (nur lokal, werden nicht ausgeliefert) ---
+src/gametest*/
+src/validation*/
+
 # --- IDEs ---
 .idea/
 *.iml
