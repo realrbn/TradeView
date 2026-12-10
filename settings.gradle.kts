@@ -4,6 +4,7 @@ pluginManagement {
         gradlePluginPortal()
         maven("https://maven.fabricmc.net/")
         maven("https://maven.neoforged.net/releases/")
+        maven("https://maven.minecraftforge.net/")
         maven("https://maven.kikugie.dev/releases")
     }
 }
@@ -27,6 +28,7 @@ stonecutter {
         version("26.3-neoforge", "26.3").buildscript("build.neoforge.gradle.kts")
         version("26.4-fabric", "26.4").buildscript("build.fabric.gradle.kts")
         version("26.4-neoforge", "26.4").buildscript("build.neoforge.gradle.kts")
+        version("26.4-forge", "26.4").buildscript("build.forge.gradle.kts")
         vcsVersion = "26.3-fabric"
     }
 }
