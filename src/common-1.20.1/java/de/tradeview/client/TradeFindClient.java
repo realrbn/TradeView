@@ -53,7 +53,7 @@ public final class TradeFindClient {
         if (!TradeViewConfig.isEnabled()) return Component.translatable("tradeview.find.disabled");
         if (!TradeViewClientNetwork.canSend(TradeFindRequest.ID)) return Component.translatable("tradeview.find.unavailable");
         int max = enchantment.value().getMaxLevel();
-        if (level > max) return Component.translatable("tradeview.find.tooHigh", enchantment.value().getFullname(1), max);
+        if (level > max) return Component.translatable("tradeview.find.tooHigh", Component.translatable(enchantment.value().getDescriptionId()), max);
         Component name = enchantment.value().getFullname(level);
         pending = new Target(enchantment.key().location(), level, name, System.nanoTime() + PENDING_TIMEOUT_NANOS);
         Component message = Component.translatable("tradeview.find.pending", name);

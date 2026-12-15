@@ -74,7 +74,7 @@ public final class TradeFindServer {
         Holder<Enchantment> holder = enchantment.get();
         if (request.level() > holder.value().getMaxLevel()) {
             player.sendSystemMessage(Component.translatable("tradeview.find.tooHigh",
-                Enchantment.getFullname(holder, 1), holder.value().getMaxLevel()));
+                holder.value().description(), holder.value().getMaxLevel()));
             return;
         }
         searches.put(player, new Search(player.containerMenu, villager, holder, request.level()));
