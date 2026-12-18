@@ -1,28 +1,28 @@
-# --- Gradle ---
+# --- Gradle and Kotlin caches and build outputs ---
 .gradle/
 build/
 out/
 .kotlin/
 !gradle/wrapper/gradle-wrapper.jar
 
-# --- Minecraft-Entwicklungsumgebung (Welten, Logs, Configs der Testclients) ---
+# --- Minecraft development worlds, logs, and crash reports ---
 run/
 runs/
 .dev/
 logs/
 crash-reports/
 
-# --- Stonecutter: generierte Versionsordner nur mit Build-Output ---
-# (versions/*/gradle.properties und die Legacy-Forge-Projekte bleiben erhalten)
+# --- Stonecutter build outputs and run directories ---
+# Keep per-version gradle.properties files and legacy Forge projects in Git.
 versions/*/build/
 versions/*/run/
 versions/*/.gradle/
 
-# --- Tests und Validierungs-Fixtures (nur lokal, werden nicht ausgeliefert) ---
+# --- Local game tests and validation fixtures ---
 src/gametest*/
 src/validation*/
 
-# --- IDEs ---
+# --- IDE and editor files ---
 .idea/
 *.iml
 *.ipr
@@ -34,14 +34,19 @@ src/validation*/
 bin/
 .fleet/
 
-# --- Betriebssystem ---
+# --- Operating system metadata ---
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# --- Sonstiges ---
+# --- Local documentation and preview images ---
+/docs/
+
+# --- Logs, temporary files, and compiled classes ---
 *.log
 *.tmp
 *.class
+
+# --- Local configuration and environment variables ---
 local.properties
 .env
