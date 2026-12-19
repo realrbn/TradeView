@@ -13,6 +13,7 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /** Resolves an update and its download link from the same matching manifest entry. */
 public final class UpdateManifest {
@@ -62,9 +63,8 @@ public final class UpdateManifest {
             URI download = URI.create(url.getAsString());
             if (!("https".equalsIgnoreCase(download.getScheme()) || "http".equalsIgnoreCase(download.getScheme()))
                 || download.getHost() == null || download.getUserInfo() != null) return Optional.empty();
-            String suffix = "-" + minecraftVersion + "-" + loader;
-            String current = installedVersion.endsWith(suffix)
-                ? installedVersion.substring(0, installedVersion.length() - suffix.length()) : installedVersion;
+            // The JAR's Minecraft target can differ from the running game on compatible patch releases.
+            String current = installedVersion.replaceFirst("-\\d+\\.\\d+(?:\\.\\d+)?-" + Pattern.quote(loader) + "$", "");
             ModVersion remote = ModVersion.parse(latest.getAsString());
             ModVersion local = ModVersion.parse(current);
             return remote.compareTo(local) > 0 ? Optional.of(download) : Optional.empty();

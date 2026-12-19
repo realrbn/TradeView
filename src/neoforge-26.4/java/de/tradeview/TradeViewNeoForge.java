@@ -59,13 +59,14 @@ public final class TradeViewNeoForge {
         TradeViewServer.INSTANCE.tick(event.getServer(), TradeViewNetwork::send);
     }
 
+    // Bind to PlayerEvent.getEntity() because newer login/logout events narrow its return type.
     private void join(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player)
+        if (((PlayerEvent) event).getEntity() instanceof ServerPlayer player)
             UnlimitedTradesServer.sendStatus(player.level().getServer(), player);
     }
 
     private void disconnect(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
+        if (((PlayerEvent) event).getEntity() instanceof ServerPlayer player) {
             TradeFindServer.disconnect(player);
             TradeViewServer.INSTANCE.disconnect(player);
         }

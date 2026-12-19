@@ -15,11 +15,14 @@ and an optional "unlimited trades" mode.
 | 1.21.11 | ✔ (Java 21) | ✔ | – |
 | 26.2 | ✔ (Java 25) | ✔ | ✔ |
 | 26.3 | ✔ (Java 25) | ✔ | ✔ |
-| 26.4 | ✔ (Java 25) | ✔ | ✔ |
+| 26.4 / 26.4.1 | ✔ (Java 25) | ✔ | ✔ |
 
 All builds share the full 1.2.0 feature set.
 
 ## Installation
+
+For Minecraft 26.4 and 26.4.1, use the same 26.4.1 JAR for your loader.
+Install the loader and any required dependencies for your Minecraft version.
 
 Drop the JAR matching your Minecraft version **and** loader (e.g. `tradeview-1.2.0-1.21.1-fabric.jar`)
 into your `mods` folder. Fabric additionally needs Fabric API; NeoForge and Forge need nothing else.
@@ -87,11 +90,12 @@ None of these are hard dependencies.
 Requires JDK 25+. From the repository root:
 
 ```sh
-./gradlew build                      # all Fabric and NeoForge variants and Forge 26.4 (Stonecutter) + GameTests
-./gradlew :26.4-fabric:build         # a single variant
+./gradlew build                      # all Stonecutter variants + GameTests
+./gradlew :26.4.1-fabric:build       # a single variant
+./gradlew :26.4.1-fabric:assemble :26.4.1-forge:assemble :26.4.1-neoforge:assemble
 ```
 
-Forge 26.4 is a Stonecutter node (`./gradlew :26.4-forge:build`); the older Forge ports are standalone Gradle projects:
+Forge 26.4 and 26.4.1 use Stonecutter. Older Forge ports are standalone Gradle projects:
 
 ```sh
 cd versions/26.3-forge && ./gradlew build   # also 26.2-forge, 1.21.1-forge, 1.20.1-forge

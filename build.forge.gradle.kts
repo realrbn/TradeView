@@ -5,11 +5,13 @@ plugins {
 version = "${property("mod_version")}-${sc.current.version}-forge"
 base.archivesName = "tradeview"
 
+val sourceVersion = findProperty("source_version") ?: sc.current.version
+
 // 26.4 has its own loader-independent tree (src/common-26.4) and Forge entrypoints (src/forge-26.4).
 // 26.2/26.3 and older still build as standalone projects in versions/<minecraft>-forge.
-val commonSources = rootProject.file("src/common-${sc.current.version}")
-val forgeSources = rootProject.file("src/forge-${sc.current.version}")
-val mixinConfig = "tradeview-${sc.current.version}.mixins.json"
+val commonSources = rootProject.file("src/common-$sourceVersion")
+val forgeSources = rootProject.file("src/forge-$sourceVersion")
+val mixinConfig = "tradeview-$sourceVersion.mixins.json"
 
 sourceSets.main {
     java.srcDirs(commonSources.resolve("java"), forgeSources.resolve("java"))
@@ -43,7 +45,7 @@ dependencies {
 }
 
 tasks.processResources {
-    val forgeVersion = project.property("forge_version").toString()
+    val forgeVersion = (project.findProperty("forge_min") ?: project.property("forge_version")).toString()
     val props = mapOf(
         "version" to project.version.toString(),
         "forge_version" to forgeVersion,

@@ -5,15 +5,17 @@ plugins {
 version = "${property("mod_version")}-${sc.current.version}-fabric"
 base.archivesName = "tradeview"
 
+val sourceVersion = findProperty("source_version") ?: sc.current.version
+
 // Versions whose APIs differ from the shared 26.2/26.3 sources (26.4) bring their own trees in
 // src/common-<minecraft>, src/fabric-<minecraft> and src/gametest-<minecraft>.
-fun versioned(name: String) = rootProject.file("src/$name-${sc.current.version}").takeIf { it.isDirectory }
+fun versioned(name: String) = rootProject.file("src/$name-$sourceVersion").takeIf { it.isDirectory }
     ?: rootProject.file("src/$name")
 val commonSources = versioned("common")
 val fabricSources = versioned("fabric")
 val gameTestSources = versioned("gametest")
 // Only a versioned common tree has resources of its own (its mixin config).
-val versionedCommonResources = rootProject.file("src/common-${sc.current.version}/resources").takeIf { it.isDirectory }
+val versionedCommonResources = rootProject.file("src/common-$sourceVersion/resources").takeIf { it.isDirectory }
 
 sourceSets.main {
     java.srcDirs(commonSources.resolve("java"), fabricSources.resolve("java"))
@@ -65,7 +67,7 @@ sourceSets.named("gametest") {
 tasks.processResources {
     val props = mapOf(
         "version" to project.version.toString(),
-        "minecraft_version" to sc.current.version,
+        "minecraft_version" to (project.findProperty("minecraft_range") ?: sc.current.version),
         "loader_version" to project.property("fabric_loader_version").toString()
     )
     props.forEach { (key, value) -> inputs.property(key, value) }
